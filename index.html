@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Khasma Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f8ff;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 400px; /* Ukuran lebih besar */
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 0 10px rgba(52, 152, 219, 0.3));
+        }
+
+        path {
+            fill: transparent;
+            stroke: #3498db;
+            stroke-width: 0.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* Panjang path kira-kira 60 unit untuk viewBox 24x24 */
+            stroke-dasharray: 60; 
+            stroke-dashoffset: 60;
+            /* Animasi: draw (2.5s) -> fill (1s) */
+            animation: draw 2.5s ease-out forwards, fill 1s ease-out 2.5s forwards;
+        }
+
+        .text {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 48px; /* Teks lebih besar */
+            opacity: 0;
+            /* Muncul setelah fill selesai (2.5s + 1s = 3.5s) */
+            animation: fadeIn 1s ease-out 3.5s forwards;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-family: 'Brush Script MT', cursive; /* Font yang lebih artistik */
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes fill {
+            from {
+                fill: transparent;
+            }
+            to {
+                fill: #3498db;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menggunakan SVG untuk kontrol path yang lebih baik -->
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <div class="text">Khasma</div>
+    </div>
+</body>
+</html>
